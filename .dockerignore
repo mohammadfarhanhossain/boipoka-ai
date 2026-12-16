@@ -1,0 +1,7 @@
+.git
+__pycache__/
+*.log
+*.sqlite3.bak*
+.env.local
+config.json
+node_modules/

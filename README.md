@@ -40,3 +40,16 @@ python run.py
 - **মার্চেন্ট পোর্টাল:** `http://localhost:5000/merchant`
 - **অ্যানালিটিক্স ড্যাশবোর্ড:** `http://localhost:5000/admin/analytics`
 - **উইজেট ডেমো পেজ:** `http://localhost:5000/demo`
+
+## 🚀 Production deployment (Docker)
+
+```bash
+docker compose up -d --build
+```
+
+- Entry: `wsgi.py` → `gunicorn wsgi:app` (2 workers × 4 threads; long timeout for SSE price streams). `run.py` (Flask dev server) is development-only.
+- Required env (`.env.local`, gitignored): `FLASK_SECRET_KEY` (mandatory when `FLASK_ENV=production` — app refuses to start without it), `DATABASE_URL` (Neon), `GOOGLE_*`/`GITHUB_*` OAuth (redirect URIs must use your deployed origin).
+- Secrets: `config.json` and `.env.local` are dockerignored; compose mounts `config.json` read-only at runtime. Alternatively set `GEMINI_API_KEY` env and skip the file.
+- Data: SQLite DBs (`catalog_fts.sqlite3` ~308MB, caches, orders, users/chats) are baked into the image from the build context. For persistence across container rebuilds, mount them as volumes or migrate to Postgres (`DATABASE_URL`) — see `plan.md` Track D.
+- `master_combined_catalog.csv` is only needed to rebuild the catalogue index; page/search serving uses the prebuilt `catalog_fts.sqlite3`. Without the DB files the catalogue starts empty.
+- Health: `GET /health` (liveness) and `GET /api/rag/health` (RAG diagnostics).

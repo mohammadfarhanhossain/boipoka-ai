@@ -28,7 +28,13 @@ if hasattr(sys.stderr, 'reconfigure'):
     sys.stderr.reconfigure(encoding='utf-8')
 
 app = Flask(__name__)
-app.secret_key = os.environ.get("FLASK_SECRET_KEY", "boipoka_ai_secret_key_2026_super_secure_auth")
+_app_secret = os.environ.get("FLASK_SECRET_KEY", "")
+if not _app_secret:
+    if os.environ.get("FLASK_ENV") == "production":
+        raise RuntimeError("FLASK_SECRET_KEY must be set in production")
+    _app_secret = "boipoka_ai_secret_key_2026_super_secure_auth"  # dev-only fallback
+    print("[WARNING] FLASK_SECRET_KEY not set - using insecure dev fallback secret. Set FLASK_SECRET_KEY in production.")
+app.secret_key = _app_secret
 
 CACHE_DB = os.path.join(os.path.dirname(__file__), "book_cache.sqlite3")
 CACHE_TTL = 3600  # 1 hour (Optimized for 10-100 concurrent users)
@@ -6114,6 +6120,12 @@ def api_salesman_credits():
         "session_id": session_id,
         "credits": sess["credits"]
     })
+
+
+@app.route("/health", methods=["GET"])
+def health_check():
+    """Liveness probe for production platforms (Docker/Render/VPS)."""
+    return jsonify({"status": "ok"})
 
 
 # ==============================================================================
