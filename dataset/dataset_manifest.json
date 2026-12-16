@@ -1,0 +1,23 @@
+{
+  "project": "BoiPoka AI Foundational Dataset",
+  "total_samples": 1500,
+  "estimated_tokens": 353136,
+  "scenarios_included": [
+    "lowest_price_comparison",
+    "budget_constrained_recommendations",
+    "author_bibliography",
+    "banglish_typo_resolution",
+    "head_to_head_store_analysis",
+    "chatgpt_style_probing_dialogues",
+    "thoughtful_recommendation_without_price_dumping"
+  ],
+  "export_formats": {
+    "alpaca": "C:\\Automation_project\\on time book data scraping\\dataset\\alpaca_bangla_book_instructions.jsonl",
+    "sharegpt": "C:\\Automation_project\\on time book data scraping\\dataset\\sharegpt_bangla_book_instructions.jsonl"
+  },
+  "target_models": [
+    "Qwen/Qwen2.5-7B-Instruct",
+    "meta-llama/Llama-3.1-8B-Instruct",
+    "mistralai/Mistral-7B-Instruct-v0.3"
+  ]
+}
