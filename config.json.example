@@ -1,0 +1,10 @@
+{
+  "gemini_api_key": "",
+  "gemini_model": "gemini-1.5-flash",
+  "enable_gemini": true,
+  "enable_local_ollama": true,
+  "ollama_model": "qwen2.5:3b",
+  "ollama_url": "http://localhost:11434",
+  "enable_book_graph": true,
+  "recommendation_limit": 3
+}
